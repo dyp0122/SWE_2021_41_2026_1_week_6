@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# files에 있는걸 mount의 a..z로 분류
+
+for file in files/*; do
+    if [ -f "$file" ]; then
+        filename=$(basename "$file")   # $()로 안묶으면 그냥 문자열로 들어감 묶어서 그 값을 내보내라는 $가 필요하다.
+        first_char=$(echo "$filename" | cut -c 1)  # | 는 파이프로 왼쪽 결과물을 오른쪽으로 넘긴다
+        target_char=$(echo "$first_char" | tr '[:upper:]' '[:lower:]')  # 대문자 -> 소문자
+        mv "$file" "$target_char/"
+    fi
+done
